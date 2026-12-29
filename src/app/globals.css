@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Cynbit Technologies Material 3 Teal Palette (extracted from cynbit.in) */
+  --color-primary: #006067;
+  --color-primary-container: #007b83;
+  --color-on-primary: #ffffff;
+  --color-primary-fixed: #96f1fa;
+  --color-primary-fixed-dim: #7ad5dd;
+
+  --color-secondary: #1b5e9a;
+  --color-secondary-container: #d0e4ff;
+
+  --color-tertiary: #986400;
+  --color-tertiary-fixed: #ffddb3;
+
+  --color-surface: #f7f9f9;
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f1f4f4;
+  --color-surface-container: #ebeeee;
+  --color-surface-high: #e6e9e9;
+  --color-surface-highest: #e0e3e3;
+
+  --color-ink: #132022;
+  --color-ink-muted: #4b5d60;
+  --color-outline: #bdc9ca;
+
+  --font-sans: "Plus Jakarta Sans", "Segoe UI", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Crisp subtle grid backdrop matching architectural brand aesthetic */
+.bg-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(0, 96, 103, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 96, 103, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Accessible focus rings */
+:focus-visible {
+  outline: 2px solid #006067;
+  outline-offset: 2px;
+}
+
+/* Print-optimized proposal output */
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #d1d5db !important;
+    break-inside: avoid;
+  }
+}
